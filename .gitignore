@@ -1,0 +1,6 @@
+./target/*
+target/
+*.class
+*.log
+.env
+jarstaging/

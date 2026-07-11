@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sample-app-dep
+  namespace: sample-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app:  sample-app
+  template:
+    metadata:
+      labels:
+        app:  sample-app
+    spec:
+      imagePullSecrets:
+      - name: dockercred
+      containers:
+      - name:  sample-app
+        image: satishk.jfrog.io/satish-docker-local/sample_app:2.1.2
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
+        env:
+        - name: CONSUMER_KEY
+          value: "ChangeMe-Twitter-Consumer-Key"
+        - name: CONSUMER_SECRET
+          value: "ChangeMe-Twitter-Consumer-Secret"
+        - name: ACCESS_TOKEN
+          value: "ChangeMe-Twitter-Access-Token"
+        - name: ACCESS_TOKEN_SECRET
+          value: "ChangeMe-Twitter-Access-Token-Secret"
